@@ -1,0 +1,12 @@
+{
+  "name": "gardefou",
+  "displayName": "Gardefou",
+  "version": "0.2.0",
+  "description": "Aide à protéger une application Spring Boot ou Spring AI contre les risques liés à l'IA, avec la librairie libre AI Shield : mise en place et vérification.",
+  "author": { "name": "ameelki" },
+  "homepage": "https://github.com/ameelki/ai-shield",
+  "repository": "https://github.com/ameelki/ai-shield",
+  "license": "Apache-2.0",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": ["spring-boot", "spring-ai", "security", "prompt-injection"]
+}
