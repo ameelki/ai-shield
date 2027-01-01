@@ -1,6 +1,6 @@
 # AI Shield : protection et monitoring pour Spring Boot
 
-Version 0.2.0, pour essai. Spring Boot 4.2.1, Spring AI 2.1.1, Java 21.
+Version 0.3.0, pour essai. Spring Boot 4.2.1, Spring AI 2.1.1, Java 21.
 
 | Module | Rôle |
 | --- | --- |
@@ -13,7 +13,7 @@ Version 0.2.0, pour essai. Spring Boot 4.2.1, Spring AI 2.1.1, Java 21.
 Il faut Java 21, Maven et bash (sous Windows : WSL ou Git Bash).
 
 ```bash
-mvn package      # compile et lance les 32 tests
+mvn package      # compile et lance les 35 tests
 ./demo.sh        # démarre le monitoring (8090) et la boutique (8080)
 ./attaques.sh    # dans un autre terminal : attaques simulées, en local
 ```
@@ -39,9 +39,14 @@ Le plugin ne contient ni hook ni serveur, et n'envoie aucune donnée. `installer
 
 **In English:** AI Shield helps protect Spring Boot and Spring AI applications: rate limiting, prompt-injection filtering, access rules for AI tools, and masking of secrets. The plugin installs the library, reviews your configuration, or runs a local demo, and answers in your language.
 
+## Connecteur Claude (MCP)
+
+Le monitoring peut répondre à Claude, en lecture seule : « Quelles attaques ont été bloquées aujourd'hui ? ».
+Le plugin ne l'installe pas : c'est un branchement séparé, en local pour l'instant. [Mode d'emploi](docs/CONNECTEUR-CLAUDE.md).
+
 ## Protéger votre application
 
-Ajoutez la dépendance `io.aishield:ai-shield-spring-boot-starter:0.2.0-SNAPSHOT` (après `mvn install`), puis :
+Ajoutez la dépendance `io.aishield:ai-shield-spring-boot-starter:0.3.0-SNAPSHOT` (après `mvn install`), puis :
 
 ```yaml
 ai-shield:
@@ -70,7 +75,7 @@ Pour recevoir les alertes critiques par e-mail, indiquez `MONITOR_MAIL_TO` et un
 - Derrière un proxy, configurez `server.forward-headers-strategy`, sinon tous les clients partagent une même adresse IP.
 - Les documents ajoutés par une recherche (RAG) ne sont pas inspectés automatiquement : appelez `AiShield.inspectUntrusted`.
 - La validation humaine refuse par défaut et attend un bean `ToolApproval`. Le lien avec la confirmation native de Spring AI 2.1 reste à faire.
-- Les serveurs MCP ne sont pas encore couverts.
+- Les serveurs MCP de vos applications ne sont pas encore contrôlés par la librairie.
 - Les réponses en streaming sont regroupées avant l'envoi, pour être contrôlées en entier.
 - Les e-mails d'alerte partent du monitoring : s'il s'arrête, aucun e-mail ne part.
 - En production, placez le monitoring derrière HTTPS et remplacez la base H2 par une base gérée.

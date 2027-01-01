@@ -40,8 +40,21 @@ class SecurityConfig {
 			.build();
 	}
 
+	/** Connecteur Claude : un jeton dédié, qui n'ouvre ni le tableau de bord ni l'ingestion. Sans jeton réglé, tout est refusé. */
 	@Bean
 	@Order(2)
+	SecurityFilterChain mcpSecurity(HttpSecurity http, MonitorProperties properties) throws Exception {
+		return http.securityMatcher("/mcp", "/mcp/**")
+			.csrf((csrf) -> csrf.disable())
+			.sessionManagement((session) -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+			.addFilterBefore(new McpTokenFilter(properties.mcpToken()), UsernamePasswordAuthenticationFilter.class)
+			.authorizeHttpRequests((auth) -> auth.anyRequest().hasRole("MCP"))
+			.exceptionHandling((e) -> e.authenticationEntryPoint((request, response, ex) -> response.setStatus(401)))
+			.build();
+	}
+
+	@Bean
+	@Order(3)
 	SecurityFilterChain dashboardSecurity(HttpSecurity http) throws Exception {
 		return http.authorizeHttpRequests((auth) -> auth.anyRequest().authenticated())
 			.formLogin((form) -> form.defaultSuccessUrl("/", true))
@@ -49,6 +62,37 @@ class SecurityConfig {
 			.headers((headers) -> headers.contentSecurityPolicy((csp) -> csp
 				.policyDirectives("default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'")))
 			.build();
+	}
+
+	private static boolean same(String expected, String actual) {
+		return MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), actual.getBytes(StandardCharsets.UTF_8));
+	}
+
+	private static void authenticate(String name, String role) {
+		SecurityContext context = SecurityContextHolder.createEmptyContext();
+		context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(name, null,
+				List.of(new SimpleGrantedAuthority(role))));
+		SecurityContextHolder.setContext(context);
+	}
+
+	static class McpTokenFilter extends OncePerRequestFilter {
+
+		private final String token;
+
+		McpTokenFilter(String token) {
+			this.token = token;
+		}
+
+		@Override
+		protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
+				throws ServletException, IOException {
+			String header = request.getHeader("Authorization");
+			if (!this.token.isEmpty() && header != null && same("Bearer " + this.token, header)) {
+				authenticate("connecteur-claude", "ROLE_MCP");
+			}
+			chain.doFilter(request, response);
+		}
+
 	}
 
 	static class AppKeyFilter extends OncePerRequestFilter {
@@ -65,11 +109,8 @@ class SecurityConfig {
 			String key = request.getHeader("X-Shield-Key");
 			if (key != null) {
 				for (MonitorProperties.App app : this.apps) {
-					if (MessageDigest.isEqual(app.key().getBytes(StandardCharsets.UTF_8), key.getBytes(StandardCharsets.UTF_8))) {
-						SecurityContext context = SecurityContextHolder.createEmptyContext();
-						context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(app.name(), null,
-								List.of(new SimpleGrantedAuthority("ROLE_APP"))));
-						SecurityContextHolder.setContext(context);
+					if (same(app.key(), key)) {
+						authenticate(app.name(), "ROLE_APP");
 					}
 				}
 			}

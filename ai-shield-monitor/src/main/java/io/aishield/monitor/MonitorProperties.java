@@ -5,6 +5,7 @@ import java.util.List;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
@@ -16,7 +17,8 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties("monitor")
 public record MonitorProperties(@DefaultValue List<@Valid App> apps, @Positive int eventRetentionDays,
 		@Positive int offlineAfterSeconds, @Positive int blockedAlertThreshold, @Positive int errorRateAlertPercent,
-		@DefaultValue @Valid Mail mail) {
+		@DefaultValue @Valid Mail mail,
+		@DefaultValue("") @Pattern(regexp = "|\\S{32,}", message = "doit contenir au moins 32 caractères, sans espace") String mcpToken) {
 
 	public record App(@NotBlank @Size(max = 60) String name, @NotBlank @Size(min = 16) String key) {
 	}

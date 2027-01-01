@@ -24,7 +24,7 @@ cd ai-shield
 mvn package
 ```
 
-La première fois, Maven télécharge les dépendances. À la fin, vous devez lire `BUILD SUCCESS`. Les 32 tests automatiques sont lancés pendant cette étape.
+La première fois, Maven télécharge les dépendances. À la fin, vous devez lire `BUILD SUCCESS`. Les 35 tests automatiques sont lancés pendant cette étape.
 
 ## 3. Démarrer
 
@@ -136,7 +136,7 @@ $env:SPRING_SECURITY_USER_NAME = "admin"
 $env:SPRING_SECURITY_USER_PASSWORD = "choisissez-un-mot-de-passe"
 $env:MONITOR_APPS_0_NAME = "boutique-demo"
 $env:MONITOR_APPS_0_KEY = "une-cle-locale-de-test"
-java -jar ai-shield-monitor/target/ai-shield-monitor-0.2.0-SNAPSHOT.jar
+java -jar ai-shield-monitor/target/ai-shield-monitor-0.3.0-SNAPSHOT.jar
 ```
 
 Fenêtre 2, la boutique, avec la même clé (16 caractères au minimum) :
@@ -144,7 +144,7 @@ Fenêtre 2, la boutique, avec la même clé (16 caractères au minimum) :
 ```powershell
 $env:MONITOR_URL = "http://localhost:8090"
 $env:MONITOR_KEY = "une-cle-locale-de-test"
-java -jar demo-boutique/target/demo-boutique-0.2.0-SNAPSHOT.jar
+java -jar demo-boutique/target/demo-boutique-0.3.0-SNAPSHOT.jar
 ```
 
 Puis, dans une troisième fenêtre :

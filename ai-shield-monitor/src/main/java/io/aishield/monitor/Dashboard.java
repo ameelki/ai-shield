@@ -66,7 +66,7 @@ class Dashboard {
 		return this.store.events(window(minutes), app, control, decision, Math.clamp(limit, 1, 500));
 	}
 
-	private static Duration window(int minutes) {
+	static Duration window(int minutes) {
 		return Duration.ofMinutes(Math.clamp(minutes, 5, 60 * 24 * 30));
 	}
 

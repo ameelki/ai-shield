@@ -4,7 +4,8 @@ Une fiche par version, à lire avant de modifier le code. Chaque fiche contient 
 
 | Version | Date | Ce qu'elle apporte | État |
 | --- | --- | --- | --- |
-| [0.2.0](0.2.0.md) | 1er janvier 2027 | Alertes critiques par e-mail | En cours, branche `main` |
+| [0.3.0](0.3.0.md) | 1er janvier 2027 | Connecteur Claude en lecture seule | En cours, branche `connecteur-mcp` |
+| [0.2.0](0.2.0.md) | 1er janvier 2027 | Alertes critiques par e-mail | Branche `main` |
 | [0.1.0](0.1.0.md) | 1er janvier 2027 | Librairie de protection, monitoring, démonstration | Commit `dfcb15c` |
 
 ## Ajouter une version

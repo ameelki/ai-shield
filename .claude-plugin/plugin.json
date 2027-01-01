@@ -1,7 +1,7 @@
 {
   "name": "ai-shield",
   "displayName": "AI Shield",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Protège une application Spring Boot contre les risques liés à l'IA : installation de la librairie, vérification de la configuration et démonstration locale.",
   "author": {
     "name": "ameelki"

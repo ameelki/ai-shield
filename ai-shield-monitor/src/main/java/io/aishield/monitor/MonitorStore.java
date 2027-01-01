@@ -22,6 +22,10 @@ class MonitorStore {
 	record CountRow(OffsetDateTime ts, String decision, int occurrences) {
 	}
 
+	record RuleRow(String app, String control, String ruleName, String tool, String decision, long occurrences,
+			OffsetDateTime lastSeen) {
+	}
+
 	record StateRow(String app, OffsetDateTime lastSeen, String bootVersion, String shieldMode, long uptimeSeconds,
 			long heapUsedMb, long heapMaxMb, long droppedEvents, String findings) {
 	}
@@ -102,6 +106,18 @@ class MonitorStore {
 			.param("decision", decision)
 			.param("limit", limit)
 			.query(EventRow.class)
+			.list();
+	}
+
+	List<RuleRow> topRules(Duration window, String app, int limit) {
+		return this.jdbc.sql("""
+				select app, control, rule_name, tool, decision, sum(occurrences) occurrences, max(ts) last_seen from event
+				where ts > :since and (:app = '' or app = :app) and decision <> 'ALLOWED'
+				group by app, control, rule_name, tool, decision order by occurrences desc, last_seen desc limit :limit""")
+			.param("since", since(window))
+			.param("app", app)
+			.param("limit", limit)
+			.query(RuleRow.class)
 			.list();
 	}
 
