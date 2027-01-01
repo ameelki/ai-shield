@@ -24,7 +24,7 @@ cd ai-shield
 mvn package
 ```
 
-La première fois, Maven télécharge les dépendances. À la fin, vous devez lire `BUILD SUCCESS`. Les 28 tests automatiques sont lancés pendant cette étape.
+La première fois, Maven télécharge les dépendances. À la fin, vous devez lire `BUILD SUCCESS`. Les 32 tests automatiques sont lancés pendant cette étape.
 
 ## 3. Démarrer
 
@@ -85,7 +85,27 @@ SHIELD_MODE=observe ./demo.sh
 
 Relancez `./attaques.sh`. Rien n'est bloqué ni masqué : le monitoring affiche « Observé ». C'est le mode conseillé pour commencer sur une vraie application.
 
-## 8. Arrêter et repartir de zéro
+## 8. Essayer les alertes par e-mail
+
+Un faux serveur d'envoi affiche les e-mails dans le terminal : aucun vrai message ne part. Il faut Python 3.
+
+```bash
+python3 -m venv /tmp/mail && /tmp/mail/bin/pip install aiosmtpd
+/tmp/mail/bin/python -u -m aiosmtpd -n -l localhost:1025
+```
+
+Arrêtez la démonstration avec `Ctrl+C`, puis relancez-la dans un autre terminal :
+
+```bash
+SPRING_MAIL_HOST=localhost SPRING_MAIL_PORT=1025 MAIL_STARTTLS_REQUIRED=false \
+MONITOR_MAIL_TO=equipe@exemple.test MONITOR_MAIL_FROM=monitoring@exemple.test ./demo.sh
+```
+
+Lancez `./attaques.sh`. Environ une minute après le démarrage, l'e-mail « Alerte critique : boutique-demo » s'affiche dans le premier terminal. Les accents y apparaissent codés (`=C3=A9`) : c'est normal.
+
+Pour un vrai envoi, voir les [réglages](versions/0.2.0.md#activer).
+
+## 9. Arrêter et repartir de zéro
 
 `Ctrl+C` arrête les deux applications. Pour effacer l'historique et le mot de passe de démonstration :
 
@@ -116,7 +136,7 @@ $env:SPRING_SECURITY_USER_NAME = "admin"
 $env:SPRING_SECURITY_USER_PASSWORD = "choisissez-un-mot-de-passe"
 $env:MONITOR_APPS_0_NAME = "boutique-demo"
 $env:MONITOR_APPS_0_KEY = "une-cle-locale-de-test"
-java -jar ai-shield-monitor/target/ai-shield-monitor-0.1.0-SNAPSHOT.jar
+java -jar ai-shield-monitor/target/ai-shield-monitor-0.2.0-SNAPSHOT.jar
 ```
 
 Fenêtre 2, la boutique, avec la même clé (16 caractères au minimum) :
@@ -124,7 +144,7 @@ Fenêtre 2, la boutique, avec la même clé (16 caractères au minimum) :
 ```powershell
 $env:MONITOR_URL = "http://localhost:8090"
 $env:MONITOR_KEY = "une-cle-locale-de-test"
-java -jar demo-boutique/target/demo-boutique-0.1.0-SNAPSHOT.jar
+java -jar demo-boutique/target/demo-boutique-0.2.0-SNAPSHOT.jar
 ```
 
 Puis, dans une troisième fenêtre :

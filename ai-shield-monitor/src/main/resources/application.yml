@@ -10,6 +10,15 @@ spring:
   sql:
     init:
       mode: always
+  # Alertes par e-mail : SPRING_MAIL_HOST, SPRING_MAIL_PORT, SPRING_MAIL_USERNAME, SPRING_MAIL_PASSWORD.
+  mail:
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: ${MAIL_STARTTLS_REQUIRED:true}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
   # Compte d'accès : SPRING_SECURITY_USER_NAME et SPRING_SECURITY_USER_PASSWORD.
   # Sans mot de passe défini, Spring Boot en crée un et l'écrit dans la console au démarrage.
 server.servlet.session.cookie:
@@ -27,3 +36,6 @@ monitor:
   offline-after-seconds: 30
   blocked-alert-threshold: 20
   error-rate-alert-percent: 5
+  # Destinataires des alertes critiques : MONITOR_MAIL_TO, et MONITOR_MAIL_FROM pour l'expéditeur. Vide = aucun e-mail.
+  mail:
+    to: []
