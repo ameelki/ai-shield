@@ -1,6 +1,6 @@
 {
-  "name": "gardefou",
-  "displayName": "Gardefou",
+  "name": "rempart-ia",
+  "displayName": "Rempart IA",
   "version": "0.2.0",
   "description": "Aide à protéger une application Spring Boot ou Spring AI contre les risques liés à l'IA, avec la librairie libre AI Shield : mise en place et vérification.",
   "author": { "name": "ameelki" },

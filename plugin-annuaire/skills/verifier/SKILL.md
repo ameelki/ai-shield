@@ -27,4 +27,4 @@ Contrôle chaque point dans le code et dans tous les profils (`application*.yml`
 
 Présente les problèmes du plus grave au moins grave, chacun avec `fichier:ligne`, le risque concret et la correction. Liste ensuite ce qui est correct et ce que tu n'as pas pu vérifier. Ne conclus jamais que l'application est « sécurisée » : dis ce qui a été contrôlé.
 
-Propose la correction à la fin. Si la librairie est absente, propose `/gardefou:installer`.
+Propose la correction à la fin. Si la librairie est absente, propose `/rempart-ia:installer`.
