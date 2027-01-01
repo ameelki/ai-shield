@@ -12,4 +12,4 @@ Une fiche par version, à lire avant de modifier le code. Chaque fiche contient 
 1. Copiez la dernière fiche sous le nouveau numéro.
 2. N'y décrivez que ce qui change et renvoyez aux fiches précédentes pour le reste.
 3. Ajoutez une ligne au tableau ci-dessus.
-4. Changez le numéro dans les fichiers `pom.xml`, `demo.sh`, le `README.md` et le guide local.
+4. Changez le numéro dans les fichiers `pom.xml`, `demo.sh`, le `README.md`, le guide local et `.claude-plugin/plugin.json`.

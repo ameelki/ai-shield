@@ -1,9 +1,18 @@
 {
   "name": "ai-shield",
   "displayName": "AI Shield",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Protège une application Spring Boot contre les risques liés à l'IA : installation de la librairie, vérification de la configuration et démonstration locale.",
-  "author": { "name": "ameelki" },
+  "author": {
+    "name": "ameelki"
+  },
   "repository": "https://github.com/ameelki/ai-shield",
-  "keywords": ["spring-boot", "spring-ai", "security", "prompt-injection"]
+  "keywords": [
+    "spring-boot",
+    "spring-ai",
+    "security",
+    "prompt-injection"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "homepage": "https://github.com/ameelki/ai-shield"
 }

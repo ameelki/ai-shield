@@ -10,9 +10,23 @@ Le plugin contient le code Java d'AI Shield et trois commandes :
 
 Il faut Claude Code, Java 21, Maven 3.9 et bash (sous Windows : WSL ou Git Bash).
 
-## Depuis le fichier zip
+## Depuis GitHub
 
-Décompressez-le, puis dans un terminal, depuis le dossier qui contient `ai-shield` :
+Dans Claude Code :
+
+```text
+/plugin install ai-shield --marketplace ameelki/ai-shield
+```
+
+Tant que le dépôt est privé, Git doit déjà y avoir accès sur l'ordinateur (`gh auth login`, puis `gh auth setup-git`).
+
+## Dans l'application Claude ou sur claude.ai
+
+Ouvrez [Customize > Plugins](https://claude.ai/customize/plugins), puis **Add > Add marketplace**, et indiquez `ameelki/ai-shield`. Avec un fichier zip du plugin, choisissez plutôt **Add > Upload plugin**.
+
+Dans une conversation, Claude n'a pas accès à votre ordinateur : `installer` et `demo` servent dans Claude Code.
+
+## Depuis un dossier
 
 ```bash
 claude plugin marketplace add ./ai-shield
@@ -20,17 +34,6 @@ claude plugin install ai-shield@ai-shield-marketplace
 ```
 
 Gardez ce dossier : Claude Code y lit le plugin.
-
-## Depuis GitHub
-
-Le dépôt est privé : Git doit déjà y avoir accès sur l'ordinateur (`gh auth login`, puis `gh auth setup-git`).
-
-```bash
-claude plugin marketplace add ameelki/ai-shield#plugin-claude
-claude plugin install ai-shield@ai-shield-marketplace
-```
-
-Une fois la branche `plugin-claude` fusionnée, `ameelki/ai-shield` suffit.
 
 ## Ensuite
 

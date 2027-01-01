@@ -23,6 +23,22 @@ Fonctionnement de chaque version, avec schémas : [Versions](docs/versions/READM
 
 Ouvrez http://localhost:8090. Le compte est `admin` ; son mot de passe aléatoire est dans `.env`.
 
+## Plugin Claude Code
+
+Dans Claude Code :
+
+```text
+/plugin install ai-shield --marketplace ameelki/ai-shield
+```
+
+- `/ai-shield:installer` ajoute la librairie à votre projet Spring Boot, en mode observation.
+- `/ai-shield:verifier` contrôle la protection du projet, sans rien modifier.
+- `/ai-shield:demo` lance la démonstration sur votre ordinateur.
+
+Le plugin ne contient ni hook ni serveur, et n'envoie aucune donnée. `installer` et `demo` lancent `scripts/compiler.sh`, qui compile les sources avec Maven : Maven télécharge les dépendances, et `installer` place la librairie dans votre dépôt Maven local. `demo` démarre deux applications locales. Autres façons de l'ajouter : [mode d'emploi](docs/PLUGIN-CLAUDE.md).
+
+**In English:** AI Shield helps protect Spring Boot and Spring AI applications: rate limiting, prompt-injection filtering, access rules for AI tools, and masking of secrets. The plugin installs the library, reviews your configuration, or runs a local demo, and answers in your language.
+
 ## Protéger votre application
 
 Ajoutez la dépendance `io.aishield:ai-shield-spring-boot-starter:0.2.0-SNAPSHOT` (après `mvn install`), puis :
