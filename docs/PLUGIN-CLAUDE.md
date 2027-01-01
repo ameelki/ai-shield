@@ -18,8 +18,6 @@ Dans Claude Code :
 /plugin install ai-shield --marketplace ameelki/ai-shield
 ```
 
-Tant que le dépôt est privé, Git doit déjà y avoir accès sur l'ordinateur (`gh auth login`, puis `gh auth setup-git`).
-
 ## Dans l'application Claude ou sur claude.ai
 
 Ouvrez [Customize > Plugins](https://claude.ai/customize/plugins), puis **Add > Add marketplace**, et indiquez `ameelki/ai-shield`. Avec un fichier zip du plugin, choisissez plutôt **Add > Upload plugin**.

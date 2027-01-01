@@ -14,5 +14,6 @@
     "prompt-injection"
   ],
   "icon": "./.claude-plugin/icon.png",
-  "homepage": "https://github.com/ameelki/ai-shield"
+  "homepage": "https://github.com/ameelki/ai-shield",
+  "license": "Apache-2.0"
 }

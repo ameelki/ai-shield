@@ -74,3 +74,7 @@ Pour recevoir les alertes critiques par e-mail, indiquez `MONITOR_MAIL_TO` et un
 - Les réponses en streaming sont regroupées avant l'envoi, pour être contrôlées en entier.
 - Les e-mails d'alerte partent du monitoring : s'il s'arrête, aucun e-mail ne part.
 - En production, placez le monitoring derrière HTTPS et remplacez la base H2 par une base gérée.
+
+## Licence
+
+[Apache 2.0](LICENSE) : utilisation, modification et redistribution libres, y compris commerciales, sans garantie.
