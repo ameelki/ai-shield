@@ -1,11 +1,13 @@
 ---
 name: verifier
-description: Reviews a Spring Boot, Spring Security or Spring AI project for AI-related risks without changing it (AI tool permissions, prompt injection, secret leaks, rate limits, public endpoints, Actuator). Use when asked to check, audit or secure a Spring application. Vérifie la sécurité d'une application Spring face aux risques liés à l'IA.
+description: Reviews a Spring Boot project that uses AI (Spring AI, an LLM API or MCP servers) for AI tool permissions, prompt injection, secret leaks, rate limits, Spring Security rules on AI endpoints and Actuator exposure. Reports problems with file and line, then suggests fixes and applies one only if the user accepts it. Use when the user asks to check or audit the AI security of a Spring application. Vérifie la sécurité de l'IA dans une application Spring.
 ---
 
 # Vérifier la protection du projet courant
 
-Lecture seule : ne modifie aucun fichier. Réponds dans la langue de la personne.
+Pendant la vérification, ne modifie aucun fichier. Réponds dans la langue de la personne.
+
+Cherche d'abord si le projet utilise Spring Boot et une IA. Sinon, dis-le et demande à la personne si elle veut continuer.
 
 Lis le code et la configuration de tous les profils (`application*.yml`, `application*.properties`). Contrôle chaque point :
 

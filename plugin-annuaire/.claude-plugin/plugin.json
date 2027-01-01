@@ -1,8 +1,8 @@
 {
   "name": "rempart-ia",
   "displayName": "Rempart IA",
-  "version": "0.4.0",
-  "description": "Spring Boot and Spring Security review for AI risks: finds unsafe Spring AI tools, prompt injection, missing roles, secret leaks and exposed Actuator endpoints, then suggests fixes. Works in English and French.",
+  "version": "0.4.1",
+  "description": "Reviews Spring Boot and Spring Security apps that use AI: unsafe Spring AI tools, prompt injection, missing roles, secret leaks and exposed Actuator endpoints. Suggests fixes and applies one only if you accept it.",
   "author": {
     "name": "ameelki"
   },
@@ -19,5 +19,7 @@
     "security-review",
     "prompt-injection",
     "llm-security"
-  ]
+  ],
+  "documentationUrl": "https://github.com/ameelki/ai-shield/tree/main/plugin-annuaire",
+  "supportUrl": "https://github.com/ameelki/ai-shield/issues"
 }
