@@ -1,25 +1,25 @@
 # Rempart IA
 
-Rempart IA aide à protéger une application Spring Boot ou Spring AI contre les risques liés à l'IA. Il s'appuie sur [AI Shield](https://github.com/ameelki/ai-shield), une librairie Java libre du même auteur : limite de débit, filtrage des injections de prompt, droits sur les outils d'IA et masquage des secrets.
+Rempart IA vérifie si une application Spring Boot ou Spring AI est bien protégée contre les risques liés à l'IA : droits des outils, injections de prompt, fuites de secrets, limites de débit, contenu externe, exposition d'Actuator.
 
 | Commande | Effet |
 | --- | --- |
-| `/rempart-ia:verifier` | Contrôle la protection du projet et signale les points faibles, sans rien modifier |
-| `/rempart-ia:installer` | Ajoute et configure AI Shield dans le projet, en mode observation |
+| `/rempart-ia:verifier` | Contrôle le projet, classe les problèmes par gravité et propose des corrections |
 
 ## Ce que fait le plugin
 
-Il contient seulement des instructions pour Claude : aucun programme, aucun hook, aucun serveur. Il n'envoie aucune donnée à l'auteur. `installer` modifie les fichiers de votre projet : relisez les changements avant de les garder.
-
-La librairie n'est pas incluse. Vous l'installez vous-même, en suivant les [explications du dépôt](https://github.com/ameelki/ai-shield#readme). Elle demande Spring Boot 4.2 et Java 21.
+- Il contient seulement des instructions pour Claude : aucun programme, aucun hook, aucun serveur.
+- Il ne télécharge et n'installe rien, et n'ajoute aucune dépendance au projet.
+- Il n'envoie aucune donnée à l'auteur.
+- La vérification ne modifie aucun fichier. Claude applique une correction seulement si vous l'acceptez.
 
 ## Limites
 
-La détection d'injection repose sur des motifs connus et peut être contournée. Les droits sur les outils restent la vraie barrière. La vérification ne remplace pas un audit de sécurité.
+Claude lit le code et peut manquer un problème. Cette vérification ne remplace pas un audit de sécurité.
 
 ## In English
 
-Rempart IA helps protect Spring Boot and Spring AI applications against AI-related risks, using the open-source AI Shield library by the same author. One skill reviews your project without changing it, the other adds and configures the library in observe mode. The plugin contains instructions only: no scripts, hooks or servers, and it sends no data to the author. Claude answers in your language.
+Rempart IA reviews a Spring Boot or Spring AI project for AI-related risks: tool permissions, prompt injection, secret leaks, rate limits, external content and Actuator exposure. It contains instructions only: no scripts, hooks or servers. It downloads and installs nothing, adds no dependency, and sends no data to the author. Files change only if you accept a proposed fix. Claude answers in your language.
 
 ## Licence
 

@@ -1,30 +1,36 @@
 ---
 name: verifier
-description: Vérifie, sans rien modifier, si une application Spring Boot est bien protégée contre les risques liés à l'IA avec AI Shield. À utiliser pour contrôler la configuration AI Shield, les outils Spring AI non protégés ou l'exposition d'Actuator.
+description: Vérifie, sans rien modifier, si une application Spring Boot ou Spring AI est bien protégée contre les risques liés à l'IA. À utiliser pour contrôler les droits des outils d'IA, les injections de prompt, les fuites de secrets, les limites de débit ou l'exposition d'Actuator.
 ---
 
 # Vérifier la protection du projet courant
 
 Lecture seule : ne modifie aucun fichier. Réponds dans la langue de la personne.
 
-Contrôle chaque point dans le code et dans tous les profils (`application*.yml`, `application*.properties`) :
+Lis le code et la configuration de tous les profils (`application*.yml`, `application*.properties`). Contrôle chaque point :
 
 | Point | À signaler |
 | --- | --- |
-| Librairie | `ai-shield-spring-boot-starter` absente, ou `ai-shield.enabled: false` |
-| Mode | `observe` en production (c'est aussi la valeur par défaut) : rien n'est bloqué |
-| Conversations | `ChatClient` sans `ShieldAdvisor`, ou `ChatModel` appelé directement |
-| Outils | Outil enregistré sans `ShieldTools.protect(...)` : il échappe à tout contrôle |
-| Droits | `default-policy: allow`, règle sans `roles`, nom de règle qui ne correspond à aucun outil |
-| Actions sensibles | Suppression, paiement, envoi ou export sans `human-approval` ; `human-approval` sans bean `ToolApproval` |
-| Contenu externe | Documents RAG, pages web ou fichiers envoyés au modèle sans `inspectUntrusted` |
-| Serveurs MCP | Non couverts par AI Shield : à examiner à part |
-| Secrets | Clé d'API, `hash-secret` ou `monitor.key` écrits en clair. Donne le fichier et la ligne, jamais la valeur |
+| Droits des outils | Outil d'IA (`@Tool`, `ToolCallback`) qui agit sans vérifier le rôle de l'utilisateur ou à qui appartient la donnée |
+| Actions sensibles | Suppression, paiement, envoi ou export déclenché par le modèle sans validation humaine |
+| Messages de l'utilisateur | Texte envoyé au modèle sans limite de longueur, ou mélangé aux instructions système |
+| Contenu externe | Documents de recherche (RAG), pages web, fichiers ou résultats d'outils traités comme des instructions fiables |
+| Réponses du modèle | Réponse affichée en HTML, exécutée ou utilisée dans une requête SQL sans contrôle ; secret ou donnée personnelle renvoyé |
+| Débit et coût | Point d'accès à l'IA sans limite par compte, sans quota de jetons, ou accessible sans connexion |
+| Serveurs MCP | Serveur ajouté sans liste d'outils autorisés, ou joint sans chiffrement |
+| Secrets | Clé ou mot de passe écrit en clair. Donne le fichier et la ligne, jamais la valeur |
+| Journaux | Messages complets, secrets ou données personnelles écrits dans les journaux |
 | Actuator | `exposure.include: "*"`, ou `heapdump` exposé |
-| Proxy | `server.forward-headers-strategy` absent derrière un proxy |
-| Plusieurs instances | Les limites sont comptées séparément dans chaque instance |
-| Monitoring | `monitor.url` en HTTP hors de la machine locale |
+| Proxy | Limite par adresse IP sans `server.forward-headers-strategy` derrière un proxy |
 
-Présente les problèmes du plus grave au moins grave, chacun avec `fichier:ligne`, le risque concret et la correction. Liste ensuite ce qui est correct et ce que tu n'as pas pu vérifier. Ne conclus jamais que l'application est « sécurisée » : dis ce qui a été contrôlé.
+Si le projet utilise déjà la librairie AI Shield, contrôle aussi : le mode `observe` en production, qui ne bloque rien ; `default-policy: allow` ; les règles sans `roles` ; les outils enregistrés sans `ShieldTools.protect` ; un `ChatClient` sans `ShieldAdvisor`.
 
-Propose la correction à la fin. Si la librairie est absente, propose `/rempart-ia:installer`.
+## Présenter le résultat
+
+Classe les problèmes du plus grave au moins grave. Pour chacun, donne `fichier:ligne`, le risque concret et la correction. Liste ensuite ce qui est correct et ce que tu n'as pas pu vérifier. Ne conclus jamais que l'application est « sécurisée » : dis ce qui a été contrôlé.
+
+## Proposer des corrections
+
+Propose des corrections qui utilisent ce que le projet contient déjà, par exemple Spring Security ou les réglages de Spring Boot. N'ajoute aucune dépendance. Modifie les fichiers seulement si la personne l'accepte.
+
+Rappelle que les filtres contre l'injection de prompt peuvent être contournés : les droits sur les outils sont la vraie barrière.
