@@ -1,0 +1,12 @@
+{
+  "name": "ai-shield-marketplace",
+  "description": "Plugin AI Shield pour Spring Boot",
+  "owner": { "name": "ameelki" },
+  "plugins": [
+    {
+      "name": "ai-shield",
+      "source": "./",
+      "description": "Protège une application Spring Boot contre les risques liés à l'IA."
+    }
+  ]
+}
