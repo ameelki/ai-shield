@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Shield · Monitoring</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>AI Shield <span>Monitoring</span></h1>
+  <p id="status" role="status">Chargement…</p>
+  <a href="/logout">Se déconnecter</a>
+</header>
+<main>
+  <div class="filters">
+    <label>Application <select id="app"><option value="">Toutes</option></select></label>
+    <label>Période <select id="minutes"><option value="15">15 minutes</option><option value="60" selected>1 heure</option><option value="1440">24 heures</option><option value="10080">7 jours</option></select></label>
+  </div>
+  <section class="tiles" aria-label="Chiffres clés">
+    <div class="tile"><span>Bloqués</span><strong id="k-blocked">–</strong></div>
+    <div class="tile"><span>Données masquées</span><strong id="k-masked">–</strong></div>
+    <div class="tile"><span>Observés sans blocage</span><strong id="k-observed">–</strong></div>
+    <div class="tile"><span>Actions d'IA autorisées</span><strong id="k-allowed">–</strong></div>
+  </section>
+  <section><h2>Alertes</h2><ul id="alerts"></ul></section>
+  <section>
+    <div class="head"><h2>Décisions de sécurité dans le temps</h2><button id="toggle" type="button" aria-pressed="false">Voir en tableau</button></div>
+    <ul class="legend"><li><i class="s1"></i>Bloqué</li><li><i class="s2"></i>Masqué</li><li><i class="s3"></i>Observé</li></ul>
+    <div id="chart"></div><div id="tip" hidden></div>
+    <div id="chart-table" class="scroll" hidden></div>
+  </section>
+  <section><h2>Applications surveillées</h2><div class="scroll"><table><thead><tr><th>Application</th><th>État</th><th>Spring Boot</th><th>Protection</th><th class="n">Requêtes (5 min)</th><th class="n">Erreurs</th><th class="n">Temps moyen</th><th class="n">Mémoire</th></tr></thead><tbody id="apps"></tbody></table></div></section>
+  <section><h2>Journal des agents IA</h2><p class="hint">Chaque action demandée par une IA à vos applications, et la réponse donnée.</p><div class="scroll"><table><thead><tr><th>Heure</th><th>Application</th><th>Utilisateur</th><th>Action demandée</th><th>Décision</th><th>Raison</th></tr></thead><tbody id="agents"></tbody></table></div></section>
+  <section>
+    <div class="head"><h2>Journal de sécurité</h2>
+      <div class="filters"><label>Contrôle <select id="control"><option value="">Tous</option><option value="RATE_LIMIT">Limite de débit</option><option value="INPUT_GUARD">Garde d'entrée</option><option value="TOOL_GUARD">Garde d'outils</option><option value="OUTPUT_GUARD">Garde de sortie</option></select></label>
+      <label>Décision <select id="decision"><option value="">Toutes</option><option value="BLOCKED">Bloqué</option><option value="MASKED">Masqué</option><option value="OBSERVED">Observé</option><option value="ALLOWED">Autorisé</option></select></label></div></div>
+    <div class="scroll"><table><thead><tr><th>Heure</th><th>Application</th><th>Contrôle</th><th>Décision</th><th>Règle</th><th>Utilisateur</th><th>Requête</th><th class="n">Nombre</th></tr></thead><tbody id="events"></tbody></table></div>
+  </section>
+</main>
+</body>
+</html>

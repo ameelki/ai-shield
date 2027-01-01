@@ -1,0 +1,22 @@
+server:
+  port: ${BOUTIQUE_PORT:8080}
+  address: 127.0.0.1     # démonstration locale uniquement
+spring:
+  application:
+    name: boutique-demo
+ai-shield:
+  mode: ${SHIELD_MODE:block}
+  rate-limit:
+    requests-per-minute: 30
+    ip-requests-per-minute: 120
+  tools:
+    default-policy: deny
+    allowed:
+      - name: consulterCommande
+        roles: [CLIENT, SUPPORT]
+      - name: annulerCommande
+        roles: [SUPPORT]
+        human-approval: true
+  monitor:
+    url: ${MONITOR_URL:}
+    key: ${MONITOR_KEY:}

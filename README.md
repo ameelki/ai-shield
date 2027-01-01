@@ -1,0 +1,55 @@
+# AI Shield : protection et monitoring pour Spring Boot
+
+Première version (0.1.0), pour essai. Spring Boot 4.2.1, Spring AI 2.1.1, Java 21.
+
+| Module | Rôle |
+| --- | --- |
+| `ai-shield-spring-boot-starter` | Librairie à ajouter à vos applications |
+| `ai-shield-monitor` | Application de monitoring (tableau de bord, alertes, journaux) |
+| `demo-boutique` | Boutique fictive avec un faux modèle d'IA, pour tester sans frais |
+
+## Essayer
+
+Il faut Java 21, Maven et bash (sous Windows : WSL ou Git Bash).
+
+```bash
+mvn package      # compile et lance les 28 tests
+./demo.sh        # démarre le monitoring (8090) et la boutique (8080)
+./attaques.sh    # dans un autre terminal : attaques simulées, en local
+```
+
+Ouvrez http://localhost:8090. Le compte est `admin` ; son mot de passe aléatoire est dans `.env`.
+
+## Protéger votre application
+
+Ajoutez la dépendance `io.aishield:ai-shield-spring-boot-starter:0.1.0-SNAPSHOT` (après `mvn install`), puis :
+
+```yaml
+ai-shield:
+  mode: observe            # signale sans bloquer ; passez à « block » ensuite
+  hash-secret: ${SHIELD_HASH_SECRET}   # garde les mêmes pseudonymes après un redémarrage
+  tools:
+    allowed:
+      - name: consulterCommande
+        roles: [CLIENT]
+  monitor:
+    url: https://monitoring.exemple.com
+    key: ${MONITOR_KEY}
+```
+
+Avec Spring AI, ajoutez `ShieldAdvisor` au `ChatClient` et passez vos outils par `ShieldTools.protect(...)`
+(exemple dans `BoutiqueApplication`). Un outil qui n'y passe pas n'est pas contrôlé.
+
+Côté monitoring, déclarez chaque application avec `MONITOR_APPS_0_NAME` et `MONITOR_APPS_0_KEY`.
+
+## Limites connues
+
+- La détection d'injection repose sur des motifs connus : elle sera contournée par des formulations nouvelles. Les droits sur les outils sont la vraie barrière.
+- Les compteurs sont en mémoire : avec plusieurs instances, chacune a sa propre limite (Redis prévu).
+- Derrière un proxy, configurez `server.forward-headers-strategy`, sinon tous les clients partagent une même adresse IP.
+- Les documents ajoutés par une recherche (RAG) ne sont pas inspectés automatiquement : appelez `AiShield.inspectUntrusted`.
+- La validation humaine refuse par défaut et attend un bean `ToolApproval`. Le lien avec la confirmation native de Spring AI 2.1 reste à faire.
+- Les serveurs MCP ne sont pas encore couverts.
+- Les réponses en streaming sont regroupées avant l'envoi, pour être contrôlées en entier.
+- Les alertes s'affichent dans le tableau de bord ; aucun e-mail n'est envoyé.
+- En production, placez le monitoring derrière HTTPS et remplacez la base H2 par une base gérée.
