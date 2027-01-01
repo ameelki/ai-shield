@@ -8,6 +8,7 @@ Version 0.2.0, pour essai. Spring Boot 4.2.1, Spring AI 2.1.1, Java 21.
 | --- | --- |
 | `ai-shield-spring-boot-starter` | Librairie à ajouter à vos applications |
 | `ai-shield-monitor` | Application de monitoring (tableau de bord, alertes, journaux) |
+| `ai-shield-maven-plugin` | Contrôle votre code à chaque build et écrit un rapport : [mode d'emploi](docs/RAPPORT-BUILD.md) |
 | `demo-boutique` | Boutique fictive avec un faux modèle d'IA, pour tester sans frais |
 
 ## Essayer
@@ -15,7 +16,7 @@ Version 0.2.0, pour essai. Spring Boot 4.2.1, Spring AI 2.1.1, Java 21.
 Il faut Java 21, Maven et bash (sous Windows : WSL ou Git Bash).
 
 ```bash
-mvn package      # compile et lance les 32 tests
+mvn package      # compile et lance les 42 tests
 ./demo.sh        # démarre le monitoring (8090) et la boutique (8080)
 ./attaques.sh    # dans un autre terminal : attaques simulées, en local
 ```

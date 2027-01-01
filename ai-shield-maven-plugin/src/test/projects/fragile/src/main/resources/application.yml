@@ -1,0 +1,36 @@
+spring:
+  datasource:
+    password: motdepasse-tres-secret
+  jpa:
+    hibernate:
+      ddl-auto: update
+  ai:
+    chat:
+      client:
+        observations:
+          log-prompt: true
+    mcp:
+      client:
+        streamable-http:
+          connections:
+            stock:
+              url: http://stock.example.com
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+spring.web.error.include-stacktrace: always
+ai-shield:
+  tools:
+    default-policy: allow
+    allowed:
+      - name: lireCommande
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  jpa:
+    hibernate:
+      ddl-auto: create

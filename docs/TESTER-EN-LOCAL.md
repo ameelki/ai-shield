@@ -24,7 +24,7 @@ cd ai-shield
 mvn package
 ```
 
-La première fois, Maven télécharge les dépendances. À la fin, vous devez lire `BUILD SUCCESS`. Les 32 tests automatiques sont lancés pendant cette étape.
+La première fois, Maven télécharge les dépendances. À la fin, vous devez lire `BUILD SUCCESS`. Les 42 tests automatiques sont lancés pendant cette étape.
 
 ## 3. Démarrer
 

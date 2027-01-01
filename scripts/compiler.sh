@@ -14,7 +14,7 @@ mkdir -p "$work"
 work=$(cd "$work" && pwd)
 case "$work/" in "$root"/*) echo "Le dossier de travail doit être en dehors du plugin." >&2; exit 2 ;; esac
 # Seules les sources sont remplacées : .env et data/ de la démonstration sont gardés.
-for module in ai-shield-spring-boot-starter ai-shield-monitor demo-boutique; do
+for module in ai-shield-spring-boot-starter ai-shield-monitor ai-shield-maven-plugin demo-boutique; do
   mkdir -p "$work/$module"
   rm -rf "${work:?}/${module:?}/src"
   cp -R "$root/$module/src" "$root/$module/pom.xml" "$work/$module/"
