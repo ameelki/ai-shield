@@ -18,6 +18,8 @@ mvn package      # compile et lance les 28 tests
 ./attaques.sh    # dans un autre terminal : attaques simulées, en local
 ```
 
+Guide pas à pas, avec les résultats attendus et les pannes courantes : [Tester en local](docs/TESTER-EN-LOCAL.md).
+
 Ouvrez http://localhost:8090. Le compte est `admin` ; son mot de passe aléatoire est dans `.env`.
 
 ## Protéger votre application
