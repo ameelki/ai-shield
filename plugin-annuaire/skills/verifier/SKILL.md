@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: Vérifie, sans rien modifier, si une application Spring Boot ou Spring AI est bien protégée contre les risques liés à l'IA. À utiliser pour contrôler les droits des outils d'IA, les injections de prompt, les fuites de secrets, les limites de débit ou l'exposition d'Actuator.
+description: Reviews a Spring Boot, Spring Security or Spring AI project for AI-related risks without changing it (AI tool permissions, prompt injection, secret leaks, rate limits, public endpoints, Actuator). Use when asked to check, audit or secure a Spring application. Vérifie la sécurité d'une application Spring face aux risques liés à l'IA.
 ---
 
 # Vérifier la protection du projet courant
@@ -11,6 +11,7 @@ Lis le code et la configuration de tous les profils (`application*.yml`, `applic
 
 | Point | À signaler |
 | --- | --- |
+| Spring Security | Point d'accès à l'IA ouvert par `permitAll`, règle trop large, CSRF désactivé alors que l'application utilise des sessions, compte ou mot de passe de test hors des tests |
 | Droits des outils | Outil d'IA (`@Tool`, `ToolCallback`) qui agit sans vérifier le rôle de l'utilisateur ou à qui appartient la donnée |
 | Actions sensibles | Suppression, paiement, envoi ou export déclenché par le modèle sans validation humaine |
 | Messages de l'utilisateur | Texte envoyé au modèle sans limite de longueur, ou mélangé aux instructions système |

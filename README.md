@@ -1,5 +1,7 @@
 # AI Shield : protection et monitoring pour Spring Boot
 
+**In English:** AI Shield is an open-source library that helps protect Spring Boot and Spring AI applications against AI-related risks. It adds rate limiting, prompt-injection filtering, access rules for AI tools based on Spring Security roles, masking of secrets, and a monitoring dashboard. This is an early version, for evaluation. The documentation is in French.
+
 Version 0.2.0, pour essai. Spring Boot 4.2.1, Spring AI 2.1.1, Java 21.
 
 | Module | Rôle |
@@ -37,7 +39,7 @@ Dans Claude Code :
 
 Le plugin ne contient ni hook ni serveur, et n'envoie aucune donnée. `installer` et `demo` lancent `scripts/compiler.sh`, qui compile les sources avec Maven : Maven télécharge les dépendances, et `installer` place la librairie dans votre dépôt Maven local. `demo` démarre deux applications locales. Autres façons de l'ajouter : [mode d'emploi](docs/PLUGIN-CLAUDE.md).
 
-**In English:** AI Shield helps protect Spring Boot and Spring AI applications: rate limiting, prompt-injection filtering, access rules for AI tools, and masking of secrets. The plugin installs the library, reviews your configuration, or runs a local demo, and answers in your language.
+Pour contrôler un projet sans installer la librairie, voyez le plugin [Rempart IA](plugin-annuaire/README.md).
 
 ## Protéger votre application
 

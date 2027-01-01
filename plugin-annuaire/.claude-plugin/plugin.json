@@ -1,8 +1,8 @@
 {
   "name": "rempart-ia",
   "displayName": "Rempart IA",
-  "version": "0.3.0",
-  "description": "Vérifie, sans rien modifier, si une application Spring Boot ou Spring AI est bien protégée contre les risques liés à l'IA, et propose des corrections.",
+  "version": "0.4.0",
+  "description": "Spring Boot and Spring Security review for AI risks: finds unsafe Spring AI tools, prompt injection, missing roles, secret leaks and exposed Actuator endpoints, then suggests fixes. Works in English and French.",
   "author": {
     "name": "ameelki"
   },
@@ -12,8 +12,12 @@
   "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "spring-boot",
+    "spring-security",
     "spring-ai",
+    "java",
     "security",
-    "prompt-injection"
+    "security-review",
+    "prompt-injection",
+    "llm-security"
   ]
 }
