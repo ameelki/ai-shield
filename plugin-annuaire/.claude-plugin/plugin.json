@@ -1,7 +1,7 @@
 {
   "name": "spring-rempart-ia",
   "displayName": "Spring Rempart IA",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Spring Boot and Spring Security skills for apps that use AI: review security (Spring AI tools, prompt injection, roles, secrets, Actuator) and build or review production-ready features.",
   "author": {
     "name": "ameelki"

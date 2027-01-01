@@ -1,11 +1,11 @@
 ---
 name: qualite
-description: Guides the design, writing or review of a feature in a Spring Boot project that uses AI, so it is ready for production. Covers where AI calls belong in the code, module or service boundaries, API contracts, validation, database changes, failures, tests and observability. Use when the user asks to build, structure or review such a feature. For a security audit, use the verifier skill. Aide à concevoir ou relire une fonctionnalité Spring Boot avec IA.
+description: Guides the design, writing or review of a feature in a Spring Boot project that uses AI, so it is ready for production. Covers where AI calls belong in the code, module or service boundaries, API contracts, validation, database changes, settings, failures, tests, release and observability. Use when the user asks to build, structure or review such a feature. For a security audit, use the verifier skill. Aide à concevoir ou relire une fonctionnalité Spring Boot avec IA.
 ---
 
 # Build or review a Spring Boot feature that uses AI
 
-Answer in the user's language. The project's own conventions come first: read its documentation and two or three existing features before proposing anything. Point out a convention that causes a real problem, but do not restructure the project unless the user asks.
+Answer in the user's language. The project's own conventions come first: read its documentation, its recorded architecture decisions and two or three existing features before proposing anything. If the request contradicts a recorded decision, say so and ask. Point out a convention that causes a real problem, but do not restructure the project unless the user asks.
 
 ## 1. Understand the context
 
@@ -14,6 +14,13 @@ Find out and state in a few lines:
 - what the feature must do, and who may use it;
 - whether the code ships as one application or as several services. Look at how many runnable applications the build produces and whether they call each other over a network. Ask if the code does not settle it;
 - where the model is called, and what it can read or change.
+
+Then load only the guides that the task needs:
+
+- [One application](references/one-application.md): modules inside a single application
+- [Several services](references/several-services.md): calls, messages and contracts between applications
+- [API and data](references/api-and-data.md): endpoints, errors, queries, schema changes, vector index
+- [Configuration and release](references/configuration-and-release.md): settings, secrets, container image, health, monitoring, release
 
 ## 2. Put each responsibility in its place
 
@@ -26,14 +33,6 @@ Treat the model as an unreliable external supplier, never as the place where a b
 - **An AI tool** calls the same use case as the web API, so the same permissions and checks apply.
 
 Do not hold a database transaction open while waiting for the model.
-
-### One application
-
-Group the code by business topic. A topic uses another through its public Java interface, not through its tables. Keep a shared change in one local transaction.
-
-### Several services
-
-Each service is the only one to write its data. For every remote call, decide the time limit, when a retry is safe and what the user sees on failure. Make a repeated message harmless. Say how services authenticate each other, and who is affected when a contract changes.
 
 ## 3. Check data at every boundary
 
@@ -51,7 +50,7 @@ Each service is the only one to write its data. For every remote call, decide th
 
 ## 5. Change the database and the API safely
 
-Use the project's migration tool for every schema change, and test the migration on the same database engine as production. Prefer additive changes, so that the old and new versions can run together. Document API changes, including errors and required roles.
+Use the project's migration tool for every schema change (Flyway and Liquibase are common), and test the migration on the same database engine as production. Prefer additive changes, so that the old and new versions can run together. Document API changes, including errors and required roles.
 
 ## 6. Test what can break
 

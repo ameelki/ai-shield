@@ -5,7 +5,7 @@ Security and quality skills for Spring Boot, Spring Security and Spring AI appli
 | Command | What it does |
 | --- | --- |
 | `/spring-rempart-ia:verifier` | Reviews the project, ranks the problems by severity and suggests fixes |
-| `/spring-rempart-ia:qualite` | Guides the design, writing or review of a feature: code structure, validation, failures, tests, observability |
+| `/spring-rempart-ia:qualite` | Guides the design, writing or review of a feature: code structure, modules or services, API, data, settings, failures, tests, release, observability |
 
 ## What the security review checks
 
@@ -56,7 +56,7 @@ Spring Rempart IA aide à protéger et à bien construire une application Spring
 | Commande | Effet |
 | --- | --- |
 | `/spring-rempart-ia:verifier` | Contrôle le projet, classe les problèmes par gravité et propose des corrections |
-| `/spring-rempart-ia:qualite` | Aide à concevoir, écrire ou relire une fonctionnalité : structure, validation, pannes, tests, suivi |
+| `/spring-rempart-ia:qualite` | Aide à concevoir, écrire ou relire une fonctionnalité : structure, modules ou services, API, données, réglages, pannes, tests, mise en production, suivi |
 
 ### Ce que fait le plugin
 
