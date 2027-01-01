@@ -5,6 +5,7 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -26,6 +27,9 @@ class MonitorStore {
 	}
 
 	record TrafficRow(String app, long requests, long errors, long totalMillis) {
+	}
+
+	record AlertMailRow(OffsetDateTime lastSent, OffsetDateTime lastSeen) {
 	}
 
 	private final JdbcClient jdbc;
@@ -106,6 +110,19 @@ class MonitorStore {
 			.params(app, since(window))
 			.query(Long.class)
 			.single();
+	}
+
+	Optional<AlertMailRow> alertMail(String app, String code) {
+		return this.jdbc.sql("select last_sent, last_seen from alert_mail where app = ? and code = ?")
+			.params(app, code)
+			.query(AlertMailRow.class)
+			.optional();
+	}
+
+	void saveAlertMail(String app, String code, Instant lastSent, Instant lastSeen) {
+		this.jdbc.sql("merge into alert_mail key(app, code) values (?, ?, ?, ?)")
+			.params(app, code, utc(lastSent), utc(lastSeen))
+			.update();
 	}
 
 	@Scheduled(fixedDelayString = "PT1H")
