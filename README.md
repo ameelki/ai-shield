@@ -35,10 +35,11 @@ Dans Claude Code :
 ```
 
 - `/ai-shield:installer` ajoute la librairie à votre projet Spring Boot, en mode observation.
+- `/ai-shield:rapport` lance le [rapport qualité et sécurité](docs/RAPPORT-BUILD.md) sur votre projet, l'explique et aide à corriger.
 - `/ai-shield:verifier` contrôle la protection du projet, sans rien modifier.
 - `/ai-shield:demo` lance la démonstration sur votre ordinateur.
 
-Le plugin ne contient ni hook ni serveur, et n'envoie aucune donnée. `installer` et `demo` lancent `scripts/compiler.sh`, qui compile les sources avec Maven : Maven télécharge les dépendances, et `installer` place la librairie dans votre dépôt Maven local. `demo` démarre deux applications locales. Autres façons de l'ajouter : [mode d'emploi](docs/PLUGIN-CLAUDE.md).
+Le plugin ne contient ni hook ni serveur, et n'envoie aucune donnée. `installer` et `demo` lancent `scripts/compiler.sh`, qui compile les sources avec Maven : Maven télécharge les dépendances, et `installer` place la librairie dans votre dépôt Maven local. `rapport` lance `scripts/rapport.sh`, qui y place le module du rapport, puis compile votre projet sans toucher à son `pom.xml`. `demo` démarre deux applications locales. Autres façons de l'ajouter : [mode d'emploi](docs/PLUGIN-CLAUDE.md).
 
 Pour contrôler un projet sans installer la librairie, voyez le plugin [Spring Rempart IA](plugin-annuaire/README.md).
 
