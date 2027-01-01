@@ -1,12 +1,13 @@
-# Rempart IA
+# Spring Rempart IA
 
-Security review for Spring Boot, Spring Security and Spring AI applications. Rempart IA reads your project and looks for the risks that come with AI features.
+Security and quality skills for Spring Boot, Spring Security and Spring AI applications. Spring Rempart IA looks for the risks that come with AI features, and helps you build features that are ready for production.
 
 | Command | What it does |
 | --- | --- |
-| `/rempart-ia:verifier` | Reviews the project, ranks the problems by severity and suggests fixes |
+| `/spring-rempart-ia:verifier` | Reviews the project, ranks the problems by severity and suggests fixes |
+| `/spring-rempart-ia:qualite` | Guides the design, writing or review of a feature: code structure, validation, failures, tests, observability |
 
-## What it checks
+## What the security review checks
 
 - **Spring Security:** AI endpoints left public, rules that are too broad, CSRF turned off while sessions are used
 - **Spring AI tools:** actions that run without checking the user's role, or without human approval
@@ -17,9 +18,9 @@ Security review for Spring Boot, Spring Security and Spring AI applications. Rem
 ## What the plugin does and does not do
 
 - It contains instructions for Claude only: no scripts, hooks or servers.
-- It downloads and installs nothing, and adds no dependency to your project.
+- It downloads and installs nothing. Claude adds a dependency to your project only with your agreement.
 - It sends no data to the author.
-- The review changes no files. Claude applies a fix only if you accept it.
+- A review changes no files. Claude applies a fix only if you accept it, and writes code only when you ask for it.
 
 Claude reads the code and can miss a problem. This review does not replace a security audit. Claude answers in your language.
 
@@ -27,12 +28,13 @@ Claude reads the code and can miss a problem. This review does not replace a sec
 
 Open your project in Claude, then try:
 
-1. `/rempart-ia:verifier`: reviews the whole project.
+1. `/spring-rempart-ia:verifier`: reviews the whole project.
 2. "Check which Spring AI tools in this project can run without a role check."
 3. "Look for prompt injection risks in the way this app sends documents to the model."
 4. "Are my Actuator endpoints and AI endpoints exposed without login?"
+5. "Help me add an order summary written by the model, with tests."
 
-You get a list ranked by severity, with the file, the line, the risk and a suggested fix.
+A review gives a list ranked by severity, with the file, the line, the risk and a suggested fix.
 
 ## Troubleshooting
 
@@ -49,22 +51,23 @@ For a question, a bug or a security concern, [open an issue](https://github.com/
 
 ## En français
 
-Rempart IA vérifie si une application Spring Boot ou Spring AI est bien protégée contre les risques liés à l'IA : configuration Spring Security, droits des outils, injections de prompt, fuites de secrets, limites de débit, contenu externe, exposition d'Actuator.
+Spring Rempart IA aide à protéger et à bien construire une application Spring Boot qui utilise l'IA : configuration Spring Security, droits des outils, injections de prompt, fuites de secrets, limites de débit, contenu externe, exposition d'Actuator.
 
 | Commande | Effet |
 | --- | --- |
-| `/rempart-ia:verifier` | Contrôle le projet, classe les problèmes par gravité et propose des corrections |
+| `/spring-rempart-ia:verifier` | Contrôle le projet, classe les problèmes par gravité et propose des corrections |
+| `/spring-rempart-ia:qualite` | Aide à concevoir, écrire ou relire une fonctionnalité : structure, validation, pannes, tests, suivi |
 
 ### Ce que fait le plugin
 
 - Il contient seulement des instructions pour Claude : aucun programme, aucun hook, aucun serveur.
-- Il ne télécharge et n'installe rien, et n'ajoute aucune dépendance au projet.
+- Il ne télécharge et n'installe rien. Claude ajoute une dépendance au projet seulement avec votre accord.
 - Il n'envoie aucune donnée à l'auteur.
-- La vérification ne modifie aucun fichier. Claude applique une correction seulement si vous l'acceptez.
+- La vérification ne modifie aucun fichier. Claude applique une correction seulement si vous l'acceptez, et écrit du code seulement si vous le demandez.
 
 ### Exemples
 
-1. `/rempart-ia:verifier` : contrôle tout le projet.
+1. `/spring-rempart-ia:verifier` : contrôle tout le projet.
 2. « Quels outils Spring AI peuvent agir sans contrôle du rôle ? »
 3. « Cherche les risques d'injection de prompt dans les documents envoyés au modèle. »
 
@@ -73,5 +76,7 @@ Rempart IA vérifie si une application Spring Boot ou Spring AI est bien protég
 Claude lit le code et peut manquer un problème. Cette vérification ne remplace pas un audit de sécurité.
 
 ## License
+
+Independent project, not affiliated with or endorsed by the Spring project or Broadcom.
 
 [Apache 2.0](LICENSE)

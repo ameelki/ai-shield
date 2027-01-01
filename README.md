@@ -39,7 +39,7 @@ Dans Claude Code :
 
 Le plugin ne contient ni hook ni serveur, et n'envoie aucune donnée. `installer` et `demo` lancent `scripts/compiler.sh`, qui compile les sources avec Maven : Maven télécharge les dépendances, et `installer` place la librairie dans votre dépôt Maven local. `demo` démarre deux applications locales. Autres façons de l'ajouter : [mode d'emploi](docs/PLUGIN-CLAUDE.md).
 
-Pour contrôler un projet sans installer la librairie, voyez le plugin [Rempart IA](plugin-annuaire/README.md).
+Pour contrôler un projet sans installer la librairie, voyez le plugin [Spring Rempart IA](plugin-annuaire/README.md).
 
 ## Protéger votre application
 
