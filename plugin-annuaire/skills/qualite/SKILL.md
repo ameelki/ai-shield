@@ -46,6 +46,7 @@ Do not hold a database transaction open while waiting for the model.
 - Set a time limit, a token limit and a limit per user on every model call.
 - Retry only what can be repeated safely. Never replay an action such as a payment or an e-mail without an idempotency key.
 - Give a useful answer when the model is down.
+- Run long work, such as indexing documents, outside the web request, and let the user see its progress. Decide what happens when it stops halfway, when it runs twice, or when two instances start it together, and make a failed run visible.
 - Return errors in one stable format, such as `ProblemDetail`, without internal details.
 
 ## 5. Change the database and the API safely

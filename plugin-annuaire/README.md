@@ -1,11 +1,11 @@
-# Spring Rempart IA
+# Boot Vigie
 
-Security and quality skills for Spring Boot, Spring Security and Spring AI applications. Spring Rempart IA looks for the risks that come with AI features, and helps you build features that are ready for production.
+Security and quality skills for Spring Boot, Spring Security and Spring AI applications. Boot Vigie looks for the risks that come with AI features, and helps you build features that are ready for production.
 
 | Command | What it does |
 | --- | --- |
-| `/spring-rempart-ia:verifier` | Reviews the project, ranks the problems by severity and suggests fixes |
-| `/spring-rempart-ia:qualite` | Guides the design, writing or review of a feature: code structure, modules or services, API, data, settings, failures, tests, release, observability |
+| `/boot-vigie:verifier` | Reviews the project, ranks the problems by severity and suggests fixes |
+| `/boot-vigie:qualite` | Guides the design, writing or review of a feature: code structure, modules or services, API, data, settings, failures, tests, release, observability |
 
 ## What the security review checks
 
@@ -28,7 +28,7 @@ Claude reads the code and can miss a problem. This review does not replace a sec
 
 Open your project in Claude, then try:
 
-1. `/spring-rempart-ia:verifier`: reviews the whole project.
+1. `/boot-vigie:verifier`: reviews the whole project.
 2. "Check which Spring AI tools in this project can run without a role check."
 3. "Look for prompt injection risks in the way this app sends documents to the model."
 4. "Are my Actuator endpoints and AI endpoints exposed without login?"
@@ -51,12 +51,12 @@ For a question, a bug or a security concern, [open an issue](https://github.com/
 
 ## En français
 
-Spring Rempart IA aide à protéger et à bien construire une application Spring Boot qui utilise l'IA : configuration Spring Security, droits des outils, injections de prompt, fuites de secrets, limites de débit, contenu externe, exposition d'Actuator.
+Boot Vigie aide à protéger et à bien construire une application Spring Boot qui utilise l'IA : configuration Spring Security, droits des outils, injections de prompt, fuites de secrets, limites de débit, contenu externe, exposition d'Actuator.
 
 | Commande | Effet |
 | --- | --- |
-| `/spring-rempart-ia:verifier` | Contrôle le projet, classe les problèmes par gravité et propose des corrections |
-| `/spring-rempart-ia:qualite` | Aide à concevoir, écrire ou relire une fonctionnalité : structure, modules ou services, API, données, réglages, pannes, tests, mise en production, suivi |
+| `/boot-vigie:verifier` | Contrôle le projet, classe les problèmes par gravité et propose des corrections |
+| `/boot-vigie:qualite` | Aide à concevoir, écrire ou relire une fonctionnalité : structure, modules ou services, API, données, réglages, pannes, tests, mise en production, suivi |
 
 ### Ce que fait le plugin
 
@@ -67,7 +67,7 @@ Spring Rempart IA aide à protéger et à bien construire une application Spring
 
 ### Exemples
 
-1. `/spring-rempart-ia:verifier` : contrôle tout le projet.
+1. `/boot-vigie:verifier` : contrôle tout le projet.
 2. « Quels outils Spring AI peuvent agir sans contrôle du rôle ? »
 3. « Cherche les risques d'injection de prompt dans les documents envoyés au modèle. »
 
