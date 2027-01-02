@@ -58,7 +58,7 @@ Le rapport est écrit juste avant les tests : il existe donc même si un test é
 
 ## Les 34 règles
 
-Elles reprennent les guides `verifier` et `qualite` de [Boot Vigie](../plugin-annuaire/README.md), pour les points qu'un programme peut contrôler.
+Elles reprennent les guides `verifier` et `qualite` de [Rempart IA](../plugin-annuaire/README.md), pour les points qu'un programme peut contrôler.
 
 - **Sécurité (SEC-01 à SEC-15)** : accès sans connexion, CSRF, mots de passe de test, droits des outils d'IA, actions sensibles, taille des messages, instructions système, réponse en HTML, SQL, limite de débit, serveurs MCP, secrets, journaux, Actuator, proxy.
 - **AI Shield (SHD-01 à SHD-03)** : mode de protection, règles des outils, `ShieldAdvisor`. Sans objet si vous n'utilisez pas la librairie.
